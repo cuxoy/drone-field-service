@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_drone_damage_list" model="ir.ui.view">
+        <field name="name">drone.damage.list</field>
+        <field name="model">drone.damage</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="drone_id"/>
+                <field name="task_id"/>
+                <field name="operator_id"/>
+                <field name="damage_date"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_drone_damage_form" model="ir.ui.view">
+        <field name="name">drone.damage.form</field>
+        <field name="model">drone.damage</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm"
+                            type="object"
+                            string="Confirm"
+                            invisible="state != 'reported'"/>
+
+                    <button name="action_create_repair"
+                            type="object"
+                            string="Create Repair"
+                            invisible="state not in ['reported', 'confirmed']"/>
+
+                    <button name="action_fixed"
+                            type="object"
+                            string="Mark Fixed"
+                            invisible="state != 'in_repair'"/>
+
+                    <field name="state"
+                           widget="statusbar"
+                           statusbar_visible="reported,confirmed,in_repair,fixed,cancelled"/>
+                </header>
+
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="drone_id"/>
+                            <field name="task_id"/>
+                        </group>
+                        <group>
+                            <field name="operator_id"/>
+                            <field name="damage_date"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Description">
+                            <field name="description"/>
+                        </page>
+
+                        <page string="Repairs">
+                            <field name="repair_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="repair_date"/>
+                                    <field name="finish_date"/>
+                                    <field name="state"/>
+                                    <field name="cost"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_drone_damage_search" model="ir.ui.view">
+        <field name="name">drone.damage.search</field>
+        <field name="model">drone.damage</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_drone_damage" model="ir.actions.act_window">
+        <field name="name">Damages</field>
+        <field name="res_model">drone.damage</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_drone_damage_search"/>
+    </record>
+</odoo>

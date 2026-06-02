@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_drone_flight_permission_list" model="ir.ui.view">
+        <field name="name">drone.flight.permission.list</field>
+        <field name="model">drone.flight.permission</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="task_id"/>
+                <field name="permission_number"/>
+                <field name="issued_by"/>
+                <field name="issue_date"/>
+                <field name="valid_until"/>
+                <field name="attachment"
+                       filename="attachment_filename"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_drone_flight_permission_form" model="ir.ui.view">
+        <field name="name">drone.flight.permission.form</field>
+        <field name="model">drone.flight.permission</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="task_id"/>
+                            <field name="permission_number"/>
+                            <field name="issued_by"/>
+                        </group>
+                        <group>
+                            <field name="issue_date"/>
+                            <field name="valid_until"/>
+                            <field name="attachment"
+                                   filename="attachment_filename"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Notes">
+                            <field name="note"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_drone_flight_permission_search" model="ir.ui.view">
+        <field name="name">drone.flight.permission.search</field>
+        <field name="model">drone.flight.permission</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_drone_flight_permission" model="ir.actions.act_window">
+        <field name="name">Flight Permissions</field>
+        <field name="res_model">drone.flight.permission</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_drone_flight_permission_search"/>
+    </record>
+</odoo>

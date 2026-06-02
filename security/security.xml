@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="module_category_drone_field_service" model="ir.module.category">
+        <field name="name">Drone Field Service</field>
+        <field name="sequence">20</field>
+    </record>
+
+    <record id="privilege_drone_field_service" model="res.groups.privilege">
+        <field name="name">Drone Field Service</field>
+        <field name="category_id" ref="module_category_drone_field_service"/>
+        <field name="sequence">10</field>
+    </record>
+
+    <record id="group_drone_user" model="res.groups">
+        <field name="name">Drone User</field>
+        <field name="privilege_id" ref="privilege_drone_field_service"/>
+    </record>
+
+    <record id="group_drone_admin" model="res.groups">
+        <field name="name">Drone Admin</field>
+        <field name="privilege_id" ref="privilege_drone_field_service"/>
+        <field name="implied_ids" eval="[(4, ref('group_drone_user'))]"/>
+    </record>
+
+    <!-- Drone User: only own flight tasks -->
+    <record id="rule_drone_user_own_flight_tasks" model="ir.rule">
+        <field name="name">Drone User: Own Flight Tasks</field>
+        <field name="model_id" ref="model_drone_flight_task"/>
+        <field name="groups" eval="[(4, ref('group_drone_user'))]"/>
+        <field name="domain_force">[('operator_id.user_id', '=', user.id)]</field>
+    </record>
+
+    <!-- Drone Admin: all flight tasks -->
+    <record id="rule_drone_admin_all_flight_tasks" model="ir.rule">
+        <field name="name">Drone Admin: All Flight Tasks</field>
+        <field name="model_id" ref="model_drone_flight_task"/>
+        <field name="groups" eval="[(4, ref('group_drone_admin'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+    <!-- Drone User: only own damages -->
+    <record id="rule_drone_user_own_damages" model="ir.rule">
+        <field name="name">Drone User: Own Damages</field>
+        <field name="model_id" ref="model_drone_damage"/>
+        <field name="groups" eval="[(4, ref('group_drone_user'))]"/>
+        <field name="domain_force">[('operator_id.user_id', '=', user.id)]</field>
+    </record>
+
+    <!-- Drone Admin: all damages -->
+    <record id="rule_drone_admin_all_damages" model="ir.rule">
+        <field name="name">Drone Admin: All Damages</field>
+        <field name="model_id" ref="model_drone_damage"/>
+        <field name="groups" eval="[(4, ref('group_drone_admin'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+</odoo>

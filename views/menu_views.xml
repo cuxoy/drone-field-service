@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <menuitem id="menu_drone_field_service_root"
+              name="Drone Field Service"
+              sequence="10"/>
+
+    <!-- Operations -->
+    <menuitem id="menu_drone_operations"
+              name="Operations"
+              parent="menu_drone_field_service_root"
+              sequence="10"/>
+
+    <menuitem id="menu_drone_order"
+              name="Orders"
+              parent="menu_drone_operations"
+              action="action_drone_order"
+              sequence="10"/>
+
+    <menuitem id="menu_drone_flight_task"
+              name="Flight Tasks"
+              parent="menu_drone_operations"
+              action="action_drone_flight_task"
+              sequence="20"/>
+
+    <!-- Operators -->
+    <menuitem id="menu_drone_operators_root"
+              name="Operators"
+              parent="menu_drone_field_service_root"
+              sequence="20"/>
+
+    <menuitem id="menu_drone_operator"
+              name="Operators"
+              parent="menu_drone_operators_root"
+              action="action_drone_operator"
+              sequence="10"/>
+
+    <menuitem id="menu_drone_operator_license"
+              name="Operator Licenses"
+              parent="menu_drone_operators_root"
+              action="action_drone_operator_license"
+              sequence="20"/>
+
+    <!-- Drones -->
+    <menuitem id="menu_drone_drones_root"
+              name="Drones"
+              parent="menu_drone_field_service_root"
+              sequence="30"/>
+
+    <menuitem id="menu_drone_drone"
+              name="Drones"
+              parent="menu_drone_drones_root"
+              action="action_drone_drone"
+              sequence="10"/>
+
+    <menuitem id="menu_drone_drone_model"
+              name="Drone Models"
+              parent="menu_drone_drones_root"
+              action="action_drone_drone_model"
+              sequence="20"/>
+
+    <menuitem id="menu_drone_damage"
+              name="Damages"
+              parent="menu_drone_drones_root"
+              action="action_drone_damage"
+              sequence="30"/>
+
+    <menuitem id="menu_drone_repair"
+              name="Repairs"
+              parent="menu_drone_drones_root"
+              action="action_drone_repair"
+              sequence="40"/>
+
+    <!-- Details -->
+    <menuitem id="menu_drone_details_root"
+              name="Details"
+              parent="menu_drone_field_service_root"
+              sequence="40"/>
+
+    <menuitem id="menu_drone_customer"
+              name="Customers"
+              parent="menu_drone_details_root"
+              action="action_drone_customer"
+              sequence="10"/>
+
+    <menuitem id="menu_drone_field_area"
+              name="Field Areas"
+              parent="menu_drone_details_root"
+              action="action_drone_field_area"
+              sequence="20"/>
+
+    <menuitem id="menu_drone_chemical"
+              name="Chemicals"
+              parent="menu_drone_details_root"
+              action="action_drone_chemical"
+              sequence="30"/>
+
+    <menuitem id="menu_drone_flight_permission"
+              name="Flight Permissions"
+              parent="menu_drone_details_root"
+              action="action_drone_flight_permission"
+              sequence="40"/>
+</odoo>

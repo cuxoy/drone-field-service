@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_drone_flight_task_list" model="ir.ui.view">
+        <field name="name">drone.flight.task.list</field>
+        <field name="model">drone.flight.task</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="service_type"/>
+                <field name="field_area_id"/>
+                <field name="drone_id"/>
+                <field name="operator_id"/>
+                <field name="planned_start"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_drone_flight_task_kanban" model="ir.ui.view">
+        <field name="name">drone.flight.task.kanban</field>
+        <field name="model">drone.flight.task</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="service_type"/>
+                <field name="field_area_id"/>
+                <field name="drone_id"/>
+                <field name="operator_id"/>
+                <field name="planned_start"/>
+                <field name="state"/>
+
+                <templates>
+                    <t t-name="card">
+                        <div class="p-2">
+                            <strong>
+                                <field name="name"/>
+                            </strong>
+
+                            <div>
+                                <span>Customer: </span>
+                                <field name="partner_id"/>
+                            </div>
+
+                            <div>
+                                <span>Service: </span>
+                                <field name="service_type"/>
+                            </div>
+
+                            <div>
+                                <span>Drone: </span>
+                                <field name="drone_id"/>
+                            </div>
+
+                            <div>
+                                <span>Operator: </span>
+                                <field name="operator_id"/>
+                            </div>
+
+                            <div class="text-muted">
+                                <field name="planned_start"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_drone_flight_task_form" model="ir.ui.view">
+        <field name="name">drone.flight.task.form</field>
+        <field name="model">drone.flight.task</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_ready" type="object" string="Ready" invisible="state != 'draft'"/>
+                    <button name="action_start" type="object" string="Start" invisible="state != 'ready'"/>
+                    <button name="action_done" type="object" string="Done" invisible="state != 'in_progress'"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state in ['done', 'cancelled']"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,ready,in_progress,done,cancelled"/>
+                </header>
+
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_damages" type="object" class="oe_stat_button" icon="fa-wrench">
+                            <field name="damage_count" widget="statinfo" string="Damages"/>
+                        </button>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="order_id"/>
+                            <field name="partner_id"/>
+                            <field name="service_type"/>
+                            <field name="field_area_id" domain="[('partner_id', '=', partner_id)]"/>
+                        </group>
+                        <group>
+                            <field name="drone_id"/>
+                            <field name="operator_id"/>
+                            <field name="duration_hours"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <group string="Planned Time">
+                            <field name="planned_start"/>
+                            <field name="planned_end"/>
+                        </group>
+                        <group string="Actual Time">
+                            <field name="actual_start"/>
+                            <field name="actual_end"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Spraying" invisible="service_type != 'spraying'">
+                            <group>
+                                <field name="chemical_id"/>
+                                <field name="planned_liters"/>
+                                <field name="actual_liters"/>
+                            </group>
+                        </page>
+
+                        <page string="Map">
+                            <group>
+                                <field name="map_url"/>
+                                <field name="polygon_coordinates"/>
+                            </group>
+
+                            <separator string="Field Map"/>
+
+                            <div class="o_drone_map_full_width">
+                                <field name="polygon_coordinates" widget="drone_polygon_map" nolabel="1" readonly="1"/>
+                            </div>
+                        </page>
+
+                        <page string="Permissions">
+                            <field name="permission_ids">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="permission_number"/>
+                                    <field name="issued_by"/>
+                                    <field name="issue_date"/>
+                                    <field name="valid_until"/>
+                                    <field name="attachment" filename="attachment_filename"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="Damages">
+                            <button name="action_report_damage" type="object" string="Report Damage" class="btn-primary"/>
+                            <field name="damage_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="drone_id"/>
+                                    <field name="operator_id"/>
+                                    <field name="damage_date"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="Result">
+                            <field name="result_note"/>
+                        </page>
+                    </notebook>
+                </sheet>
+
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_drone_flight_task_search" model="ir.ui.view">
+        <field name="name">drone.flight.task.search</field>
+        <field name="model">drone.flight.task</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="drone_id"/>
+                <field name="operator_id"/>
+                <field name="state"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_drone_flight_task" model="ir.actions.act_window">
+        <field name="name">Flight Tasks</field>
+        <field name="res_model">drone.flight.task</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="view_drone_flight_task_search"/>
+    </record>
+</odoo>

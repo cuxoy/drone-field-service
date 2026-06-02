@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_create_flight_task_wizard_form" model="ir.ui.view">
+        <field name="name">drone.create.flight.task.wizard.form</field>
+        <field name="model">drone.create.flight.task.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="order_id"/>
+                        <field name="partner_id"/>
+                        <field name="service_type"/>
+                        <field name="field_area_id"/>
+                    </group>
+                    <group>
+                        <field name="drone_id"/>
+                        <field name="operator_id"/>
+                        <field name="planned_start"/>
+                        <field name="planned_end"/>
+                    </group>
+                </group>
+
+                <group invisible="service_type != 'spraying'">
+                    <field name="chemical_id"/>
+                    <field name="planned_liters"/>
+                </group>
+
+                <footer>
+                    <button name="action_create_flight_task"
+                            type="object"
+                            string="Create Flight Task"
+                            class="btn-primary"/>
+                    <button string="Cancel"
+                            special="cancel"
+                            class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_create_flight_task_wizard" model="ir.actions.act_window">
+        <field name="name">Create Flight Task</field>
+        <field name="res_model">drone.create.flight.task.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

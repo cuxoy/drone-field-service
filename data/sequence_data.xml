@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="seq_drone_order" model="ir.sequence">
+        <field name="name">Drone Order</field>
+        <field name="code">drone.order</field>
+        <field name="prefix">ORD</field>
+        <field name="padding">5</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+    </record>
+
+    <record id="seq_drone_flight_task" model="ir.sequence">
+        <field name="name">Drone Flight Task</field>
+        <field name="code">drone.flight.task</field>
+        <field name="prefix">FLT</field>
+        <field name="padding">5</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+    </record>
+
+    <record id="seq_drone_damage" model="ir.sequence">
+        <field name="name">Drone Damage</field>
+        <field name="code">drone.damage</field>
+        <field name="prefix">DMG</field>
+        <field name="padding">5</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+    </record>
+
+    <record id="seq_drone_repair" model="ir.sequence">
+        <field name="name">Drone Repair</field>
+        <field name="code">drone.repair</field>
+        <field name="prefix">REP</field>
+        <field name="padding">5</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+    </record>
+</odoo>

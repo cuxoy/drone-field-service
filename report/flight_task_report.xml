@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="paperformat_drone_flight_task_a4" model="report.paperformat">
+        <field name="name">Drone Flight Task A4</field>
+        <field name="default" eval="False"/>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">50</field>
+        <field name="margin_bottom">15</field>
+        <field name="margin_left">10</field>
+        <field name="margin_right">10</field>
+    </record>
+
+    <record id="action_report_drone_flight_task" model="ir.actions.report">
+        <field name="name">Flight Task Plan</field>
+        <field name="model">drone.flight.task</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">drone_field_service.report_drone_flight_task_document</field>
+        <field name="report_file">drone_field_service.report_drone_flight_task_document</field>
+        <field name="paperformat_id" ref="paperformat_drone_flight_task_a4"/>
+        <field name="binding_model_id" ref="model_drone_flight_task"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_drone_flight_task_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <t t-if="doc.state == 'draft'">
+                            <div style="background:#6c757d;color:white;padding:10px;margin-bottom:15px;text-align:center;font-size:18px;">
+                                DRAFT
+                            </div>
+                        </t>
+                        <t t-if="doc.state == 'ready'">
+                            <div style="background:#0dcaf0;color:white;padding:10px;margin-bottom:15px;text-align:center;font-size:18px;">
+                                READY
+                            </div>
+                        </t>
+                        <t t-if="doc.state == 'in_progress'">
+                            <div style="background:#fd7e14;color:white;padding:10px;margin-bottom:15px;text-align:center;font-size:18px;">
+                                IN PROGRESS
+                            </div>
+                        </t>
+                        <t t-if="doc.state == 'done'">
+                            <div style="background:#198754;color:white;padding:10px;margin-bottom:15px;text-align:center;font-size:18px;">
+                                COMPLETED
+                            </div>
+                        </t>
+                        <t t-if="doc.state == 'cancelled'">
+                            <div style="background:#dc3545;color:white;padding:10px;margin-bottom:15px;text-align:center;font-size:18px;">
+                                CANCELLED
+                            </div>
+                        </t>
+                        <h2>Flight Task Plan</h2>
+
+                        <table class="table table-sm">
+                            <tr>
+                                <td><strong>Task:</strong></td>
+                                <td><span t-field="doc.name"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Order:</strong></td>
+                                <td><span t-field="doc.order_id"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Customer:</strong></td>
+                                <td><span t-field="doc.partner_id"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Service Type:</strong></td>
+                                <td><span t-field="doc.service_type"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Field Area:</strong></td>
+                                <td><span t-field="doc.field_area_id"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Drone:</strong></td>
+                                <td><span t-field="doc.drone_id"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Operator:</strong></td>
+                                <td><span t-field="doc.operator_id"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Status:</strong></td>
+                                <td><span t-field="doc.state"/></td>
+                            </tr>
+                        </table>
+
+                        <h3>Time</h3>
+                        <table class="table table-sm">
+                            <tr>
+                                <td><strong>Planned Start:</strong></td>
+                                <td><span t-field="doc.planned_start"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Planned End:</strong></td>
+                                <td><span t-field="doc.planned_end"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Actual Start:</strong></td>
+                                <td><span t-field="doc.actual_start"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Actual End:</strong></td>
+                                <td><span t-field="doc.actual_end"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Duration, hours:</strong></td>
+                                <td><span t-field="doc.duration_hours"/></td>
+                            </tr>
+                        </table>
+
+                      <h3>Field Coordinates</h3>
+                        <table class="table table-sm">
+                            <tr>
+                                <td><strong>Map URL:</strong></td>
+                                <td><span t-field="doc.map_url"/></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Polygon Coordinates:</strong></td>
+                                <td><span t-field="doc.polygon_coordinates"/></td>
+                            </tr>
+                        </table>
+
+                        <t t-if="doc.service_type == 'spraying'">
+                            <h3>Spraying</h3>
+                            <table class="table table-sm">
+                                <tr>
+                                    <td><strong>Chemical:</strong></td>
+                                    <td><span t-field="doc.chemical_id"/></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Planned Liters:</strong></td>
+                                    <td><span t-field="doc.planned_liters"/></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Actual Liters:</strong></td>
+                                    <td><span t-field="doc.actual_liters"/></td>
+                                </tr>
+                            </table>
+                        </t>
+
+                        <h3>Result</h3>
+                        <p>
+                            <span t-field="doc.result_note"/>
+                        </p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

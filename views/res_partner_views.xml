@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_res_partner_form_drone_customer" model="ir.ui.view">
+        <field name="name">res.partner.form.drone.customer</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="Drone Service">
+                    <field name="is_drone_customer"/>
+                </group>
+            </xpath>
+
+            <xpath expr="//notebook" position="inside">
+                <page string="Drone Fields" invisible="not is_drone_customer">
+                    <field name="drone_field_area_ids">
+                        <list editable="bottom">
+                            <field name="name"/>
+                            <field name="area_hectares"/>
+                            <field name="map_url"/>
+                            <field name="active"/>
+                        </list>
+                    </field>
+                </page>
+                <page string="Drone Orders" invisible="not is_drone_customer">
+                    <field name="drone_order_ids">
+                        <list>
+                            <field name="name"/>
+                            <field name="service_type"/>
+                            <field name="field_area_id"/>
+                            <field name="requested_date"/>
+                            <field name="state"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_drone_customer" model="ir.actions.act_window">
+        <field name="name">Customers</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('is_drone_customer', '=', True)]</field>
+        <field name="context">{'default_is_drone_customer': True}</field>
+    </record>
+</odoo>

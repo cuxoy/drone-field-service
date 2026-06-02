@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.env
+
+# Odoo
+*.log
+
+# IDE
+.idea/
+.vscode/
+
+# Linux
+.DS_Store
+Thumbs.db
+
+# Tests
+.coverage
+.pytest_cache/
+
+# Pylint
+.pylint.d/
+
+# Local translations cache
+*.mo

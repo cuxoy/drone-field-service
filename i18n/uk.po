@@ -1,0 +1,102 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* drone_field_service
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-06-02 00:00+0000\n"
+"PO-Revision-Date: 2026-06-02 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: uk_UA\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: drone_field_service
+#: model:ir.ui.menu,name:drone_field_service.menu_drone_field_service_root
+msgid "Drone Field Service"
+msgstr "Сервіс дронів"
+
+#. module: drone_field_service
+#: model:ir.ui.menu,name:drone_field_service.menu_drone_operations
+msgid "Operations"
+msgstr "Операції"
+
+#. module: drone_field_service
+#: model:ir.ui.menu,name:drone_field_service.menu_drone_order
+msgid "Orders"
+msgstr "Замовлення"
+
+#. module: drone_field_service
+#: model:ir.ui.menu,name:drone_field_service.menu_drone_flight_task
+msgid "Flight Tasks"
+msgstr "Польотні завдання"
+
+#. module: drone_field_service
+#: model:ir.ui.menu,name:drone_field_service.menu_drone_operators_root
+msgid "Operators"
+msgstr "Оператори"
+
+#. module: drone_field_service
+#: model:ir.ui.menu,name:drone_field_service.menu_drone_operator
+msgid "Operators"
+msgstr "Оператори"
+
+#. module: drone_field_service
+#: model:ir.ui.menu,name:drone_field_service.menu_drone_operator_license
+msgid "Operator Licenses"
+msgstr "Допуски операторів"
+
+#. module: drone_field_service
+#: model:ir.ui.menu,name:drone_field_service.menu_drone_drones_root
+msgid "Drones"
+msgstr "Дрони"
+
+#. module: drone_field_service
+#: model:ir.ui.menu,name:drone_field_service.menu_drone_drone
+msgid "Drones"
+msgstr "Дрони"
+
+#. module: drone_field_service
+#: model:ir.ui.menu,name:drone_field_service.menu_drone_drone_model
+msgid "Drone Models"
+msgstr "Моделі дронів"
+
+#. module: drone_field_service
+#: model:ir.ui.menu,name:drone_field_service.menu_drone_damage
+msgid "Damages"
+msgstr "Пошкодження"
+
+#. module: drone_field_service
+#: model:ir.ui.menu,name:drone_field_service.menu_drone_repair
+msgid "Repairs"
+msgstr "Ремонти"
+
+#. module: drone_field_service
+#: model:ir.ui.menu,name:drone_field_service.menu_drone_details_root
+msgid "Details"
+msgstr "Деталі"
+
+#. module: drone_field_service
+#: model:ir.ui.menu,name:drone_field_service.menu_drone_customer
+msgid "Customers"
+msgstr "Замовники"
+
+#. module: drone_field_service
+#: model:ir.ui.menu,name:drone_field_service.menu_drone_field_area
+msgid "Field Areas"
+msgstr "Поля"
+
+#. module: drone_field_service
+#: model:ir.ui.menu,name:drone_field_service.menu_drone_chemical
+msgid "Chemicals"
+msgstr "Хімікати"
+
+#. module: drone_field_service
+#: model:ir.ui.menu,name:drone_field_service.menu_drone_flight_permission
+msgid "Flight Permissions"
+msgstr "Дозволи на польоти"

@@ -1,0 +1,9 @@
+[MASTER]
+
+[MESSAGES CONTROL]
+disable=
+    import-error,
+    duplicate-code,
+    too-few-public-methods,
+    attribute-string-redundant,
+    invalid-name

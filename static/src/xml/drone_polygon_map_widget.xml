@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="drone_field_service.DronePolygonMapWidget">
+        <div class="o_drone_polygon_map_widget">
+            <iframe t-ref="mapFrame"
+                    class="o_drone_polygon_map_iframe"/>
+        </div>
+    </t>
+</templates>
